@@ -1,5 +1,12 @@
 from collections import deque
 
+def eyedropper(surface, position):
+    x, y = position
+    width, height = surface.get_size()
+    if not (0 <= x < width and 0 <= y < height):
+        return None
+    return surface.get_at((x, y))[:3]
+
 def flood_fill(surface, start, fill_color):
     x, y = start
     width, height = surface.get_size()

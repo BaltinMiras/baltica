@@ -2,7 +2,7 @@ import pygame
 import sys
 import os
 from datetime import datetime
-from tools import flood_fill
+from tools import eyedropper
 
 pygame.init()
 W, H, BAR = 1100, 750, 100
@@ -16,7 +16,7 @@ WHITE, BLACK = (255,255,255), (0,0,0)
 canvas = pygame.Surface((W, H-BAR))
 canvas.fill(WHITE)
 palette = [BLACK,(128,128,128),(220,220,220),WHITE,(255,0,0),(255,128,0),(255,255,0),(0,180,0),(0,120,255),(0,0,180),(128,0,180),(255,105,180),(139,69,19),(0,200,200),(120,80,40),(255,220,180)]
-tools = [("Pencil","pencil"),("Line","line"),("Rect","rectangle"),("Circle","circle"),("Square","square"),("Right Tri","right_triangle"),("Triangle","triangle"),("Rhombus","rhombus"),("Fill","fill"),("Text","text"),("Eraser","eraser"),("Picker","picker")]
+tools = [("Pencil","pencil"),("Line","line"),("Rect","rectangle"),("Circle","circle"),("Square","square"),("Right Tri","right_triangle"),("Triangle","triangle"),("Rhombus","rhombus"),("Fill","fill"),("Text","text"),("Eraser","eraser"),("Eyedropper","eyedropper")]
 active, color, sizes, size_index = "pencil", BLACK, [2,5,10], 1
 drawing, start, last, end = False, None, None, None
 typing, typed, text_pos = False, "", None
@@ -108,8 +108,9 @@ while running:
             else:
                 p=(mx,my-BAR)
                 if active=="text": typing=True; typed=""; text_pos=p
-                elif active=="picker":
-                    if 0<=p[0]<W and 0<=p[1]<H-BAR: color=canvas.get_at(p)[:3]
+                elif active=="eyedropper":
+                    sampled_color=eyedropper(canvas,p)
+                    if sampled_color is not None: color=sampled_color
                 elif active=="fill": flood_fill(canvas,p,color)
                 else:
                     drawing=True; start=p; last=p; end=p

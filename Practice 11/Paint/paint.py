@@ -10,10 +10,14 @@ font = pygame.font.SysFont("Verdana", 14)
 WHITE = (255, 255, 255)
 canvas = pygame.Surface((W, H))
 canvas.fill(WHITE)
-COLORS = [(0, 0, 0), (255, 0, 0), (0, 160, 0), (0, 0, 255), (255, 200, 0), (160, 0, 200)]
+COLORS = [(255, 0, 0), (0, 160, 0), (0, 0, 255),
+          (255, 200, 0), (0, 0, 0), WHITE]
 swatches = [pygame.Rect(10 + i * 36, 5, 30, 30) for i in range(len(COLORS))]
-KEYS = {pygame.K_p: "pencil", pygame.K_e: "eraser", pygame.K_r: "rect", pygame.K_c: "circle",
+KEYS = {pygame.K_p: "pencil", pygame.K_e: "eraser", pygame.K_d: "rect", pygame.K_c: "circle",
         pygame.K_s: "square", pygame.K_t: "right", pygame.K_q: "equilateral", pygame.K_h: "rhombus"}
+COLOR_KEYS = {pygame.K_r: (255, 0, 0), pygame.K_g: (0, 160, 0),
+              pygame.K_b: (0, 0, 255), pygame.K_y: (255, 200, 0),
+              pygame.K_k: (0, 0, 0), pygame.K_w: WHITE}
 SHAPES = ("rect", "circle", "square", "right", "equilateral", "rhombus")
 tool, color, size = "pencil", COLORS[0], 4
 start = last = None
@@ -49,7 +53,12 @@ while True:
         if e.type == pygame.QUIT:
             pygame.quit(); sys.exit()
         if e.type == pygame.KEYDOWN:
-            tool = KEYS.get(e.key, tool)
+            if e.key in COLOR_KEYS:
+                color = COLOR_KEYS[e.key]
+                if tool == "eraser":
+                    tool = "pencil"
+            else:
+                tool = KEYS.get(e.key, tool)
         if e.type == pygame.MOUSEBUTTONDOWN and e.button == 1:
             if e.pos[1] < BAR:  # toolbar click -> color
                 for r, c in zip(swatches, COLORS):
@@ -81,7 +90,7 @@ while True:
         pygame.draw.rect(screen, c, r)
         if c == color:
             pygame.draw.rect(screen, (80, 80, 80), r.inflate(6, 6), 2)
-    screen.blit(font.render(f"{tool} | P pen E erase R rect C circle S square T right-tri Q equi-tri H rhombus",
+    screen.blit(font.render(f"{tool} | P pen E erase D rect C circle S square | R red G green B blue Y yellow K black W white",
                             True, (0, 0, 0)), (250, 13))
 
     pygame.display.update()

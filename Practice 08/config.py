@@ -1,1 +1,1 @@
-DB = dict(host="localhost", dbname="phonebook", user="postgres", password="postgres", port=5432)
+DB = dict(host="localhost", dbname="phonebook", user="postgres", password="Miras", port=5432)

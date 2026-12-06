@@ -2,7 +2,7 @@ import pygame
 
 
 class Ball:
-    def __init__(self, x, y, radius=25, speed=20):
+    def __init__(self, x, y, radius=10, speed=20):
         self.x = x
         self.y = y
         self.radius = radius
@@ -16,4 +16,4 @@ class Ball:
             self.y = new_y
 
     def draw(self, surface):
-        pygame.draw.circle(surface, (255, 0, 0), (self.x, self.y), self.radius)
+        pygame.draw.circle(surface, (255, 173, 0), (self.x, self.y), self.radius)

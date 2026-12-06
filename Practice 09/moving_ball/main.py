@@ -25,6 +25,13 @@ while running:
                 ball.move(-ball.speed, 0, width, height)
             elif event.key == pygame.K_RIGHT:
                 ball.move(ball.speed, 0, width, height)
+
+
+            elif event.key == pygame.K_TAB:
+                ball.radius = min(100, ball.radius + 10)
+            elif event.key == pygame.K_BACKSPACE:
+                ball.radius = max(10, ball.radius - 10)
+
     screen.fill((255, 255, 255))
     ball.draw(screen)
     pygame.display.flip()

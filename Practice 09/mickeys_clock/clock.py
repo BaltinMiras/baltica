@@ -8,6 +8,7 @@ class MickeyClock:
         self.background = pygame.image.load(image_path).convert()
         self.background = pygame.transform.smoothscale(self.background, size)
         self.center = (size[0] // 2, size[1] // 2)
+        self.digital_font = pygame.font.Font(None, 48)
 
     def draw_hand(self, surface, angle, length, color, width):
         radians = math.radians(angle - 90)
@@ -27,3 +28,7 @@ class MickeyClock:
         self.draw_hand(surface, second_angle, 235, (210, 35, 45), 5)
         pygame.draw.circle(surface, (25, 25, 25), self.center, 15)
         pygame.draw.circle(surface, (235, 190, 70), self.center, 7)
+        digital_time = current_time.strftime("%H:%M:%S")
+        text = self.digital_font.render(digital_time, True, (25, 25, 25))
+        text_rect = text.get_rect(center=(self.center[0], self.size[1] - 38))
+        surface.blit(text, text_rect)

@@ -1,2 +1,3 @@
 import re
-print(bool(re.fullmatch(r'\s{5, 99999},[A-Z], [a-z], \d+', 'Password')))
+text="hello_world, too_far"
+print(re.findall(r"\b[a-z]+_?:_[a-z]+)+\b",text))
